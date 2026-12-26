@@ -1,11 +1,15 @@
 import spotipy
 from spotipy.oauth2 import SpotifyClientCredentials
 import pandas as pd
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 
 
 def main():
-    spotify_id = 'da2a5f8ab60c4a70ae0c8651093ef632'
-    spotify_secret = '9cfea440db434377888929e365f5e48a'
+    load_dotenv(Path(__file__).with_name('.env'))
+    spotify_id = os.getenv('SPOTIFY_CLIENT_ID')
+    spotify_secret = os.getenv('SPOTIFY_CLIENT_SECRET')
 
     sp = spotipy.Spotify(
         client_credentials_manager=SpotifyClientCredentials(
@@ -32,13 +36,13 @@ def main():
                         'decades',
                         'focus',
                         'mood',
-                        'anime', # this makes the script crash :c i rly like anime too
+                        'anime',
                         'sleep',
                         'workout',
                         'thirdparty',
                         'popculture',
                         'comedy',
-                        'regionalmexican', # this makes the script crash too :C
+                        'regionalmexican',
                         'dinner',
                         'student',
                         'sessions',
@@ -92,8 +96,7 @@ def main():
 
                     for track in tracks:
 
-                        tup = None
-                        2
+                        tup = None      
                         if track['track'] is not None and track['track']['artists'] is not None:
                             num_artists = len(track['track']['artists'])
                             artist_set = set()
